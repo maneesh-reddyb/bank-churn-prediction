@@ -1,8 +1,20 @@
-"""Demo UI. Run: streamlit run app/streamlit_app.py"""
+"""Demo UI. Run: streamlit run app/streamlit_app.py
+
+If API_URL is set, predictions come from the FastAPI service.
+Otherwise the model is loaded directly, which is how the online demo runs.
+"""
+import os
+import sys
+from pathlib import Path
+
 import requests
 import streamlit as st
 
-API_URL = "http://localhost:8000/predict"
+# Make the repo root importable so "src" can be found
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from src.predict import predict_one
+
+API_URL = os.environ.get("API_URL")
 
 st.set_page_config(page_title="Bank Churn Demo", page_icon="📊")
 st.title("Bank Customer Churn Prediction")
@@ -22,9 +34,12 @@ payload = {
 
 if st.button("Predict"):
     try:
-        response = requests.post(API_URL, json=payload, timeout=10)
-        response.raise_for_status()
-        result = response.json()
+        if API_URL:
+            response = requests.post(API_URL, json=payload, timeout=10)
+            response.raise_for_status()
+            result = response.json()
+        else:
+            result = predict_one(payload)
         st.metric("Churn probability", f"{result['probability']:.1%}")
         st.write("Prediction:", "Will churn" if result["prediction"] == 1 else "Will stay")
     except requests.RequestException as e:
