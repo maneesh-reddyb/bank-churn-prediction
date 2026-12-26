@@ -38,7 +38,7 @@ The model finds about 61% of the customers who leave, and about 65% of those it 
 
 ![SHAP feature importance](reports/shap_summary.png)
 
-## Demo: [try it live](https://bank-churn-prediction-apphy6ptangvryqujrmj5sy.streamlit.app)
+## Demo: [try it live](https://bank-churn-prediction-maneesh.streamlit.app)
 ![Streamlit churn prediction demo](reports/demo.png)
 
 ## Architecture
