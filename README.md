@@ -10,12 +10,12 @@ When customers leave a bank, it loses their future revenue and has to spend mone
 - **Class balance:** imbalanced, 20.4% churned and 79.6% stayed. Always predicting "stayed" would be 79.6% accurate but find no churners, so accuracy is not used to choose the model.
 
 ## Approach
-1. **EDA (in progress):** distributions, correlations and churn rate by group
+1. **EDA:** distributions, correlations and churn rate by group
 2. **Preprocessing:** drop `customer_id`, scale numeric columns and one-hot encode country and gender, all inside the model pipeline
 3. **Modeling:** Logistic Regression (baseline) → Random Forest → XGBoost
 4. **Imbalance handling:** compared each model with and without SMOTE, applied to training folds only. SMOTE did not improve PR-AUC, so the final model tunes its decision threshold (0.335) instead.
 5. **Evaluation:** precision, recall, F1, ROC-AUC and PR-AUC, plus SHAP feature importance
-6. **Deployment:** FastAPI backend serving predictions and a Streamlit demo, both run locally
+6. **Deployment:** FastAPI backend serving predictions and a Streamlit demo that is live online
 
 ## Results
 Cross-validation scores on the training data, without SMOTE and before threshold tuning:
@@ -36,10 +36,10 @@ Final XGBoost model on 2,000 unseen customers, using the tuned threshold:
 
 The model finds about 61% of the customers who leave, and about 65% of those it flags really do leave. Number of products, age and account activity influence its predictions most.
 
-[SHAP feature importance](reports/shap_summary.png)
+![SHAP feature importance](reports/shap_summary.png)
 
-## Demo
-[Streamlit churn prediction demo](reports/demo.png)
+## Demo: [try it live](https://fantastic-memory-5v2xmcmu5g9vaxuh4rzqtb.streamlit.app)
+![Streamlit churn prediction demo](reports/demo.png)
 
 ## Architecture
 ```
@@ -79,4 +79,4 @@ streamlit run app/streamlit_app.py
 ## Limitations and Next Steps
 - The data is a single snapshot with no dates, so the model cannot show when a customer will leave.
 - SHAP shows what influences the model's predictions, not what causes customers to leave.
-- Next: finish the EDA notebook, add real tests and deploy the demo online.
+- Next: retrain on newer data and choose the threshold based on retention costs.
