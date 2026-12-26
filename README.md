@@ -30,7 +30,7 @@ _The code for these steps has not been uploaded to this repository yet._
 the highest accuracy]
 
 ## Live Demo
-[Streamlit churn prediction demo](reports/demo.png)
+![Streamlit churn prediction demo](reports/demo.png)
 
 ## Architecture
 ```

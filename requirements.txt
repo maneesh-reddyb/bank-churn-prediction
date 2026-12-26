@@ -12,3 +12,4 @@ streamlit
 joblib
 pytest
 requests
+httpx2
