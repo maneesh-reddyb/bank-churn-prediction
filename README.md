@@ -30,7 +30,7 @@ _The code for these steps has not been uploaded to this repository yet._
 the highest accuracy]
 
 ## Live Demo
-[Link once deployed on Render / Hugging Face Spaces]
+[Streamlit churn prediction demo](reports/demo.png)
 
 ## Architecture
 ```
